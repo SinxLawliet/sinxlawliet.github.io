@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ASTRAVA — a recovered archive of software projects, digital experiments, and research.">
+
+  <title>ASTRAVA // Classified Archive</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a href="#home" class="logo">ASTRAVA<span>✳</span></a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"
+        aria-controls="nav-links">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Terminal</a></li>
+        <li><a href="#projects">Classified Files</a></li>
+        <li><a href="#about">Personnel</a></li>
+        <li><a href="#skills">System Report</a></li>
+        <li><a href="#contact">Communications</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero section" id="home">
+      <div class="container hero-content">
+
+        <p class="eyebrow">ASTRAVA RESEARCH FACILITY // SECTOR 07</p>
+
+        <p class="hero-note">
+          <span class="status-dot"></span>
+          ARCHIVE SYSTEM ONLINE — VISITOR ACCESS
+        </p>
+
+        <h1>
+          Some records<br>
+          were never
+          <span>meant to be lost.</span>
+        </h1>
+
+        <p class="hero-description">
+          Beyond the abandoned research stations lies a collection
+          of recovered projects, digital experiments, and unfinished
+          discoveries. The archive is still running. The researchers
+          are long gone.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="button button-primary">
+            ⌕ Explore Classified Files
+          </a>
+
+          <a href="#about" class="button button-secondary">
+            View Personnel Record
+          </a>
+        </div>
+
+        <p class="hero-note">
+          ARCHIVE BUILD 07.04
+          <span> // </span>
+          SIGNAL STABLE
+          <span> // </span>
+          LAST OPERATOR UNKNOWN
+        </p>
+
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">01 // RECOVERED DATA</p>
+          <h2>Classified Project Files</h2>
+          <p>
+            Recovered records from the development archive.
+            Some files are complete. Others remain under investigation.
+          </p>
+        </div>
+
+        <div class="project-filters" id="project-filters">
+          <button class="filter-button active" data-filter="all">
+            All Records
+          </button>
+
+          <button class="filter-button" data-filter="web">
+            Web Experiments
+          </button>
+
+          <button class="filter-button" data-filter="php">
+            PHP Systems
+          </button>
+
+          <button class="filter-button" data-filter="java">
+            Java Programs
+          </button>
+
+          <button class="filter-button" data-filter="other">
+            Other Research
+          </button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+        </div>
+
+        <p class="projects-note">
+          END OF CURRENT INDEX // Additional records may be recovered.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container narrow-container">
+
+        <p class="eyebrow">02 // PERSONNEL DATABASE</p>
+
+        <h2>Personnel Record: The Operator</h2>
+
+        <p>
+          Identity record partially recovered. I am a developer
+          interested in building useful digital experiences,
+          exploring technologies, and turning ideas into working
+          projects.
+        </p>
+
+        <p>
+          This archive documents my progress: the systems I build,
+          the problems I investigate, and the skills I develop along
+          the way. Every project is another record recovered from
+          the unknown.
+        </p>
+
+        <p class="hero-note">
+          CLASSIFICATION: DECLASSIFIED
+          <span> // </span>
+          PERSONNEL STATUS: ACTIVE
+        </p>
+
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">03 // SYSTEM ANALYSIS</p>
+          <h2>Technical Capability Report</h2>
+          <p>
+            A record of the technologies, tools, and systems
+            used throughout the development process.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <h3>Interface Systems</h3>
+            <p>HTML · CSS · JavaScript</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Backend Operations</h3>
+            <p>PHP · Databases</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Programming Research</h3>
+            <p>Java · Problem Solving</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Development Tools</h3>
+            <p>Git · GitHub · VS Code</p>
+          </article>
+
+        </div>
+
+        <p class="projects-note">
+          SYSTEM REPORT
+        </p>
+
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container contact-content">
+
+        <p class="eyebrow">04 // OUTGOING TRANSMISSION</p>
+
+        <h2>A signal from beyond the archive?</h2>
+
+        <p>
+          The facility may be abandoned, but its communication
+          channels remain open. For collaborations, opportunities,
+          or questions, initiate contact below.
+        </p>
+
+        <a href="https://github.com/SinxLawliet" class="button button-primary" target="_blank" rel="noopener noreferrer">
+          Open GitHub Profile ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>
+        © <span id="current-year"></span> ASTRAVA
+        // ARCHIVE SYSTEMS DIVISION
+      </p>
+
+      <a href="#home">Return to Terminal ↑</a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
