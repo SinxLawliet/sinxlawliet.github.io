@@ -4,230 +4,297 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="ASTRAVA — a recovered archive of software projects, digital experiments, and research.">
+  <meta name="description" content="A portfolio of software projects, digital experiments, and research.">
 
-  <title>ASTRAVA // Classified Archive</title>
+  <title>PORTFOLIO // Project Archive</title>
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
-  <header class="site-header">
-    <nav class="navbar container">
-      <a href="#home" class="logo">ASTRAVA<span>✳</span></a>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"
-        aria-controls="nav-links">
-        ☰
-      </button>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home">Terminal</a></li>
-        <li><a href="#projects">Classified Files</a></li>
-        <li><a href="#about">Personnel</a></li>
-        <li><a href="#skills">System Report</a></li>
-        <li><a href="#contact">Communications</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-
-    <section class="hero section" id="home">
-      <div class="container hero-content">
-
-        <p class="eyebrow">ASTRAVA RESEARCH FACILITY // SECTOR 07</p>
-
-        <p class="hero-note">
-          <span class="status-dot"></span>
-          ARCHIVE SYSTEM ONLINE — VISITOR ACCESS
-        </p>
-
-        <h1>
-          Some records<br>
-          were never
-          <span>meant to be lost.</span>
-        </h1>
-
-        <p class="hero-description">
-          Beyond the abandoned research stations lies a collection
-          of recovered projects, digital experiments, and unfinished
-          discoveries. The archive is still running. The researchers
-          are long gone.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#projects" class="button button-primary">
-            ⌕ Explore Classified Files
-          </a>
-
-          <a href="#about" class="button button-secondary">
-            View Personnel Record
-          </a>
-        </div>
-
-        <p class="hero-note">
-          ARCHIVE BUILD 07.04
-          <span> // </span>
-          SIGNAL STABLE
-          <span> // </span>
-          LAST OPERATOR UNKNOWN
-        </p>
-
+  <section class="intro-screen" id="intro-screen" aria-label="Portable archive device starting">
+    <div class="intro-device">
+      <div class="device-topline">
+        <span>PORTABLE ARCHIVE TERMINAL</span>
+        <span class="device-power"><i></i> POWER</span>
       </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="container">
-
-        <div class="section-heading">
-          <p class="eyebrow">01 // RECOVERED DATA</p>
-          <h2>Classified Project Files</h2>
-          <p>
-            Recovered records from the development archive.
-            Some files are complete. Others remain under investigation.
-          </p>
+      <div class="device-display">
+        <div class="boot-phase" id="boot-phase" aria-label="Device startup diagnostics">
+          <p class="boot-system-label">PORTABLE OS <span>//</span> SYSTEM ROM 07.04</p>
+          <div class="boot-log" id="boot-log" aria-live="polite"></div>
+          <div class="boot-progress" aria-hidden="true"><span id="boot-progress-bar"></span></div>
         </div>
-
-        <div class="project-filters" id="project-filters">
-          <button class="filter-button active" data-filter="all">
-            All Records
-          </button>
-
-          <button class="filter-button" data-filter="web">
-            Web Experiments
-          </button>
-
-          <button class="filter-button" data-filter="php">
-            PHP Systems
-          </button>
-
-          <button class="filter-button" data-filter="java">
-            Java Programs
-          </button>
-
-          <button class="filter-button" data-filter="other">
-            Other Research
-          </button>
+        <div class="terminal-phase" id="terminal-phase" hidden>
+          <p class="intro-kicker">DEVICE MESSAGE // WELCOME.TXT</p>
+          <div class="intro-output" aria-label="Developer introduction">
+            <p><span class="terminal-prompt">user@device:/records$</span> cat welcome.txt</p>
+            <p class="intro-typed" id="intro-typed">ACCESS GRANTED<br>Welcome, Explorer.</p>
+            <p class="intro-ready"><span class="terminal-prompt">user@device:/records$</span> <span
+                class="terminal-cursor" aria-hidden="true"></span></p>
+          </div>
         </div>
-
-        <div class="project-grid" id="project-grid">
-        </div>
-
-        <p class="projects-note">
-          END OF CURRENT INDEX // Additional records may be recovered.
-        </p>
-
       </div>
-    </section>
-
-    <section class="section section-alt" id="about">
-      <div class="container narrow-container">
-
-        <p class="eyebrow">02 // PERSONNEL DATABASE</p>
-
-        <h2>Personnel Record: The Operator</h2>
-
-        <p>
-          Identity record partially recovered. I am a developer
-          interested in building useful digital experiences,
-          exploring technologies, and turning ideas into working
-          projects.
-        </p>
-
-        <p>
-          This archive documents my progress: the systems I build,
-          the problems I investigate, and the skills I develop along
-          the way. Every project is another record recovered from
-          the unknown.
-        </p>
-
-        <p class="hero-note">
-          CLASSIFICATION: DECLASSIFIED
-          <span> // </span>
-          PERSONNEL STATUS: ACTIVE
-        </p>
-
+      <div class="device-bottomline"><span>RECOVERY MODE</span><span>LOCAL NODE 07 <b>//</b> STORAGE MOUNTED</span>
       </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="container">
-
-        <div class="section-heading">
-          <p class="eyebrow">03 // SYSTEM ANALYSIS</p>
-          <h2>Technical Capability Report</h2>
-          <p>
-            A record of the technologies, tools, and systems
-            used throughout the development process.
-          </p>
-        </div>
-
-        <div class="skills-grid">
-
-          <article class="skill-card">
-            <h3>Interface Systems</h3>
-            <p>HTML · CSS · JavaScript</p>
-          </article>
-
-          <article class="skill-card">
-            <h3>Backend Operations</h3>
-            <p>PHP · Databases</p>
-          </article>
-
-          <article class="skill-card">
-            <h3>Programming Research</h3>
-            <p>Java · Problem Solving</p>
-          </article>
-
-          <article class="skill-card">
-            <h3>Development Tools</h3>
-            <p>Git · GitHub · VS Code</p>
-          </article>
-
-        </div>
-
-        <p class="projects-note">
-          SYSTEM REPORT
-        </p>
-
-      </div>
-    </section>
-
-    <section class="section section-alt" id="contact">
-      <div class="container contact-content">
-
-        <p class="eyebrow">04 // OUTGOING TRANSMISSION</p>
-
-        <h2>A signal from beyond the archive?</h2>
-
-        <p>
-          The facility may be abandoned, but its communication
-          channels remain open. For collaborations, opportunities,
-          or questions, initiate contact below.
-        </p>
-
-        <a href="https://github.com/SinxLawliet" class="button button-primary" target="_blank" rel="noopener noreferrer">
-          Open GitHub Profile ↗
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>
-        © <span id="current-year"></span> ASTRAVA
-        // ARCHIVE SYSTEMS DIVISION
-      </p>
-
-      <a href="#home">Return to Terminal ↑</a>
     </div>
-  </footer>
+  </section>
+  <noscript>
+    <style>
+      .intro-screen {
+        display: none !important
+      }
+
+      #site-shell {
+        display: block !important
+      }
+    </style>
+  </noscript>
+  <div id="site-shell" aria-hidden="true" inert>
+    <div class="device-app">
+      <header class="site-header">
+        <div class="navbar container">
+          <a href="#home" class="logo">PORTFOLIO<span>✳</span></a>
+          <div class="device-status-bar">
+            <span><i class="status-dot"></i>DEVICE ONLINE</span>
+            <span>LOCAL NODE 07</span>
+            <span>OS // 07.04</span>
+          </div>
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle device navigation" aria-expanded="false"
+            aria-controls="nav-links">☰</button>
+        </div>
+      </header>
+
+      <div class="device-workspace">
+        <aside class="device-sidebar">
+          <p class="device-rail-label">DEVICE MENU <span>05</span></p>
+          <nav aria-label="Device pages">
+            <ul class="nav-links" id="nav-links">
+              <li><a href="#home" data-screen-label="HOME // OVERVIEW"><span class="nav-icon">⌂</span>Home</a></li>
+              <li><a href="#projects" data-screen-label="LOCAL DRIVE // PROJECT FILES"><span
+                    class="nav-icon">▤</span>Project Files</a></li>
+              <li><a href="#about" data-screen-label="USER DATA // OPERATOR RECORD"><span
+                    class="nav-icon">◉</span>Operator Record</a></li>
+              <li><a href="#skills" data-screen-label="SYSTEM // CAPABILITY REPORT"><span
+                    class="nav-icon">▦</span>System Report</a></li>
+              <li><a href="#contact" data-screen-label="UPLINK // TRANSMISSION"><span
+                    class="nav-icon">⌁</span>Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="device-storage-card">
+            <span class="storage-label">LOCAL ARCHIVE</span>
+            <div class="storage-meter"><i></i></div>
+            <span class="storage-state"><span class="status-dot"></span>DRIVE MOUNTED</span>
+            <span class="storage-build">RECOVERY MODE // 07.04</span>
+          </div>
+          <p class="device-sidebar-footer">PORTABLE OS<br>PORTABLE NODE</p>
+        </aside>
+
+        <main class="device-screen" id="device-screen" tabindex="-1">
+          <div class="screen-toolbar">
+            <span id="screen-label">HOME // OVERVIEW</span>
+            <span><i></i> READ / WRITE READY</span>
+          </div>
+
+          <section class="hero section" id="home">
+            <div class="container hero-content">
+
+              <div class="profile-layout">
+                <aside class="profile-card" aria-label="Developer profile summary">
+                  <div class="profile-card-top">
+                    <span>USER PROFILE // 01</span>
+                    <span class="profile-loaded"><i></i> LOADED</span>
+                  </div>
+
+                  <div class="profile-identity">
+                    <div class="profile-avatar" aria-hidden="true"><span>✳</span><i></i></div>
+                    <div>
+                      <p class="profile-id-label">PORTABLE ARCHIVE USER</p>
+                      <h1>Developer</h1>
+                    </div>
+                  </div>
+
+                  <div class="profile-facts">
+                    <div><span>BUILDING</span><strong>Web & software projects</strong></div>
+                    <div><span>APPROACH</span><strong>Learn <i>→</i> Build <i>→</i> Improve</strong></div>
+                  </div>
+
+                  <div class="profile-stack-label">CURRENT TOOLKIT</div>
+                  <div class="profile-stack" aria-label="Technologies: HTML, CSS, JavaScript, PHP, Java, Git">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Java</span><span>Git</span>
+                  </div>
+
+                  <a class="profile-card-link" href="#about">OPEN FULL PROFILE <span aria-hidden="true">↗</span></a>
+                </aside>
+
+                <div class="profile-visual" aria-hidden="true">
+                  <div class="profile-visual-label profile-visual-label-top"><span>RECOVERED</span></div>
+                  <div class="profile-capture-frame"></div>
+                  <div class="profile-silhouette" aria-hidden="true">
+                    <div class="unknown-face"><span>?</span><span>?</span><span>?</span></div>
+                  </div>
+                  <span class="profile-visual-label profile-visual-label-bottom">FRAME 0097 <span>//</span> 02:14
+                    AM</span>
+                  <span class="profile-visual-side">IMAGE RECOVERED // ID UNKNOWN</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <section class="section" id="projects" data-project-view="browser">
+            <div class="container">
+
+              <div class="section-heading">
+                <p class="eyebrow">01 // RECOVERED DATA</p>
+                <h2>Classified Project Files</h2>
+                <p>
+                  Recovered records from the development archive.
+                  Some files are complete. Others remain under investigation.
+                </p>
+              </div>
+
+              <div class="project-view-controls">
+                <div class="project-view-toggle is-browser" id="project-view-toggle">
+                  <span class="project-view-label">ARCHIVE CAROUSEL</span>
+                  <button class="project-view-switch" id="project-view-switch" type="button" role="switch"
+                    aria-checked="true" aria-label="Switch to archive carousel">
+                    <span class="project-view-switch-track"><span></span></span>
+                  </button>
+                  <span class="project-view-label">FILE EXPLORER</span>
+                </div>
+              </div>
+
+              <div class="project-filters" id="project-filters">
+                <button class="filter-button active" data-filter="all">
+                  All Records
+                </button>
+
+                <button class="filter-button" data-filter="web">
+                  Web Experiments
+                </button>
+
+                <button class="filter-button" data-filter="php">
+                  PHP Systems
+                </button>
+
+                <button class="filter-button" data-filter="java">
+                  Java Programs
+                </button>
+
+                <button class="filter-button" data-filter="mobile">
+                  Mobile
+                </button>
+              </div>
+
+              <div class="project-grid" id="project-grid">
+              </div>
+
+              <p class="projects-note">
+                END OF CURRENT INDEX // Additional records may be recovered.
+              </p>
+
+            </div>
+          </section>
+
+          <section class="section section-alt" id="about">
+            <div class="container narrow-container">
+
+              <p class="eyebrow">02 // PERSONNEL DATABASE</p>
+
+              <h2>Personnel Record: The Operator</h2>
+
+              <p>
+                Identity record partially recovered. I am a developer
+                interested in building useful digital experiences,
+                exploring technologies, and turning ideas into working
+                projects.
+              </p>
+
+              <p>
+                This archive documents my progress: the systems I build,
+                the problems I investigate, and the skills I develop along
+                the way. Every project is another record recovered from
+                the unknown.
+              </p>
+
+              <p class="hero-note">
+                CLASSIFICATION: DECLASSIFIED
+                <span> // </span>
+                PERSONNEL STATUS: ACTIVE
+              </p>
+
+            </div>
+          </section>
+
+          <section class="section" id="skills">
+            <div class="container">
+
+              <div class="section-heading">
+                <p class="eyebrow">03 // SYSTEM ANALYSIS</p>
+                <h2>Technical Capability Report</h2>
+                <p>
+                  A record of the technologies, tools, and systems
+                  used throughout the development process.
+                </p>
+              </div>
+
+              <div class="skills-grid">
+
+                <article class="skill-card">
+                  <h3>Interface Systems</h3>
+                  <p>HTML · CSS · JavaScript</p>
+                </article>
+
+                <article class="skill-card">
+                  <h3>Backend Operations</h3>
+                  <p>PHP · Databases</p>
+                </article>
+
+                <article class="skill-card">
+                  <h3>Programming Research</h3>
+                  <p>Java · Problem Solving</p>
+                </article>
+
+                <article class="skill-card">
+                  <h3>Development Tools</h3>
+                  <p>Git · GitHub · VS Code</p>
+                </article>
+
+              </div>
+
+              <p class="projects-note">
+                SYSTEM REPORT
+              </p>
+
+            </div>
+          </section>
+
+          <section class="section section-alt" id="contact">
+            <div class="container contact-content">
+
+              <p class="eyebrow">04 // OUTGOING TRANSMISSION</p>
+
+              <h2>A signal from beyond the archive?</h2>
+
+              <p>
+                The device is still receiving signals. For collaborations, opportunities,
+                or questions, initiate contact below.
+              </p>
+
+              <a href="https://github.com/" class="button button-primary" target="_blank" rel="noopener noreferrer">
+                Open GitHub Profile ↗
+              </a>
+
+            </div>
+          </section>
+
+        </main>
+      </div>
+
+    </div>
+  </div>
 
 </body>
 

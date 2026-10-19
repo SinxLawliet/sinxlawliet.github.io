@@ -15,17 +15,18 @@ const projects = [
     demo: "",
     source: "",
     status: "Completed",
-    year: "2026"
+    year: "2026",
+    dateAdded: "2026-10-19"
   }
 ];
 
 /* Styles of all projects */
 
 (function injectArchiveStyles() {
-  if (document.getElementById("astrava-archive-styles")) return;
+  if (document.getElementById("portfolio-archive-styles")) return;
 
   const style = document.createElement("style");
-  style.id = "astrava-archive-styles";
+  style.id = "portfolio-archive-styles";
 
   style.textContent = `
         .archive-toolbar {
@@ -395,12 +396,185 @@ const projects = [
 
 const projectGrid = document.getElementById("project-grid");
 const filterContainer = document.getElementById("project-filters");
+const projectViewToggle = document.getElementById("project-view-toggle");
+const projectViewSwitch = document.getElementById("project-view-switch");
+const projectsSection = document.getElementById("projects");
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
-const currentYear = document.getElementById("current-year");
+const deviceSidebar = document.querySelector(".device-sidebar");
+const deviceScreen = document.getElementById("device-screen");
+const screenLabel = document.getElementById("screen-label");
+const introScreen = document.getElementById("intro-screen");
+const introTyped = document.getElementById("intro-typed");
+const bootPhase = document.getElementById("boot-phase");
+const bootLog = document.getElementById("boot-log");
+const bootProgressBar = document.getElementById("boot-progress-bar");
+const terminalPhase = document.getElementById("terminal-phase");
+const siteShell = document.getElementById("site-shell");
+const devicePanels = deviceScreen
+  ? Array.from(deviceScreen.querySelectorAll(":scope > section"))
+  : [];
 
 let activeFilter = "all";
+let activeProjectView = "browser";
 let lastFocusedElement = null;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let recoveryObserver = null;
+
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  recoveryObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove("archive-recover-pending");
+      entry.target.classList.add("archive-recovered");
+      observer.unobserve(entry.target);
+      entry.target.addEventListener("animationend", () => {
+        entry.target.classList.remove("archive-recovered");
+      }, { once: true });
+    });
+  }, { threshold: 0.04, rootMargin: "0px 0px -4% 0px" });
+}
+
+if (!prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const scanner = document.createElement("div");
+  scanner.id = "cursor-scanner";
+  scanner.setAttribute("aria-hidden", "true");
+  document.body.appendChild(scanner);
+
+  let pointerFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame) return;
+
+    pointerFrame = window.requestAnimationFrame(() => {
+      scanner.style.left = `${pointerX}px`;
+      scanner.style.top = `${pointerY}px`;
+      scanner.classList.add("is-visible");
+      pointerFrame = 0;
+    });
+  }, { passive: true });
+
+  document.addEventListener("pointerout", (event) => {
+    if (!event.relatedTarget) scanner.classList.remove("is-visible");
+  });
+  window.addEventListener("blur", () => scanner.classList.remove("is-visible"));
+}
+
+if (introScreen && introTyped && siteShell && bootPhase && bootLog && bootProgressBar && terminalPhase) {
+  const introduction = "ACCESS GRANTED\nWelcome, Explorer.";
+  const bootMessages = [
+    "Power system .............. online",
+    "Local storage ............. mounted",
+    "Welcome message ........... loaded"
+  ];
+  let typingTimer;
+  let finishTimer;
+  let bootTimer;
+
+  const enterArchive = () => {
+    window.clearTimeout(typingTimer);
+    window.clearTimeout(finishTimer);
+    window.clearTimeout(bootTimer);
+    introScreen.classList.add("is-closing");
+    introScreen.setAttribute("aria-hidden", "true");
+    siteShell.style.display = "block";
+    siteShell.removeAttribute("inert");
+    siteShell.setAttribute("aria-hidden", "false");
+    window.setTimeout(() => introScreen.remove(), 460);
+  };
+
+  const showTerminalIntro = () => {
+    bootPhase.hidden = true;
+    terminalPhase.hidden = false;
+
+    if (prefersReducedMotion) {
+      introTyped.textContent = introduction;
+      finishTimer = window.setTimeout(enterArchive, 900);
+      return;
+    }
+
+    introTyped.textContent = "";
+    let character = 0;
+    const typeNextCharacter = () => {
+      introTyped.textContent += introduction[character];
+      character += 1;
+      if (character < introduction.length) {
+        typingTimer = window.setTimeout(typeNextCharacter, 20);
+      } else {
+        finishTimer = window.setTimeout(enterArchive, 550);
+      }
+    };
+    typingTimer = window.setTimeout(typeNextCharacter, 300);
+  };
+
+  if (prefersReducedMotion) {
+    bootMessages.forEach((message) => {
+      const line = document.createElement("p");
+      line.className = "boot-line";
+      line.textContent = message;
+      bootLog.appendChild(line);
+    });
+    bootProgressBar.style.width = "100%";
+    bootTimer = window.setTimeout(showTerminalIntro, 350);
+  } else {
+    let lineIndex = 0;
+    const revealBootLine = () => {
+      const line = document.createElement("p");
+      line.className = "boot-line";
+      line.textContent = bootMessages[lineIndex];
+      bootLog.appendChild(line);
+      lineIndex += 1;
+      bootProgressBar.style.width = `${(lineIndex / bootMessages.length) * 100}%`;
+
+      if (lineIndex < bootMessages.length) {
+        bootTimer = window.setTimeout(revealBootLine, 280);
+      } else {
+        bootTimer = window.setTimeout(showTerminalIntro, 420);
+      }
+    };
+    bootTimer = window.setTimeout(revealBootLine, 250);
+  }
+}
+
+function activateDevicePanel() {
+  if (!devicePanels.length) return;
+
+  const requestedPanel = location.hash.slice(1);
+  const activePanel = devicePanels.find((panel) => panel.id === requestedPanel)
+    || devicePanels.find((panel) => panel.id === "home")
+    || devicePanels[0];
+
+  devicePanels.forEach((panel) => {
+    const active = panel === activePanel;
+    panel.hidden = !active;
+    panel.setAttribute("aria-hidden", String(!active));
+  });
+
+  navLinks?.querySelectorAll("a[href^='#']").forEach((link) => {
+    const active = link.hash === `#${activePanel.id}`;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  if (screenLabel) {
+    const activeLink = navLinks?.querySelector(`a[href="#${activePanel.id}"]`);
+    screenLabel.textContent = activeLink?.dataset.screenLabel || activePanel.id.toUpperCase();
+  }
+
+  deviceScreen?.classList.add("is-ready");
+  deviceScreen?.scrollTo({ top: 0, behavior: "auto" });
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+if (devicePanels.length) {
+  activateDevicePanel();
+  window.addEventListener("hashchange", activateDevicePanel);
+}
 
 
 const archiveModal = document.createElement("div");
@@ -417,7 +591,7 @@ archiveModal.innerHTML = `
         tabindex="-1"
     >
         <div class="archive-modal-top">
-            <span class="archive-modal-label">ASTRAVA // PROJECT DOSSIER</span>
+            <span class="archive-modal-label">PROJECT DOSSIER</span>
             <button class="archive-close" type="button" aria-label="Close project details">✕</button>
         </div>
         <div id="archive-detail-content"></div>
@@ -459,6 +633,10 @@ function appendSection(parent, heading, content) {
 
 function createProjectCard(project, index) {
   const card = createElement("button", "archive-card");
+  if (recoveryObserver) {
+    card.classList.add("archive-recover-pending");
+    recoveryObserver.observe(card);
+  }
   card.type = "button";
   card.setAttribute("aria-haspopup", "dialog");
   card.setAttribute("aria-label", `Open project details: ${project.title}`);
@@ -516,10 +694,11 @@ function createProjectCard(project, index) {
 
 /* Render Carousel */
 
-function renderProjects(filter = activeFilter) {
+function renderArchiveCarousel(filter = activeFilter) {
   if (!projectGrid) return;
 
   activeFilter = filter;
+  if (recoveryObserver) recoveryObserver.disconnect();
   projectGrid.replaceChildren();
 
   const toolbar = createElement("div", "archive-toolbar");
@@ -542,21 +721,7 @@ function renderProjects(filter = activeFilter) {
   carousel.setAttribute("aria-label", "Project archive carousel");
   carousel.tabIndex = 0;
 
-  const selectedCategory = String(filter || "all")
-    .trim()
-    .toLowerCase();
-
-  const filtered = projects
-    .map((project, index) => ({ project, index }))
-    .filter(({ project }) => {
-      if (selectedCategory === "all") return true;
-
-      const category = String(project.category || "")
-        .trim()
-        .toLowerCase();
-
-      return category === selectedCategory;
-    });
+  const filtered = projectsForFilter(filter);
 
   counter.textContent = `${String(filtered.length).padStart(2, "0")} RECORD${filtered.length === 1 ? "" : "S"} FOUND`;
 
@@ -602,6 +767,181 @@ function renderProjects(filter = activeFilter) {
 
   requestAnimationFrame(updateControls);
   window.addEventListener("resize", updateControls, { passive: true });
+}
+
+
+function projectsForFilter(filter) {
+  const selectedCategory = String(filter || "all").trim().toLowerCase();
+  return projects
+    .map((project, index) => ({ project, index }))
+    .filter(({ project }) => {
+      if (!String(project.title || "").trim()) return false;
+      if (selectedCategory === "all") return true;
+      return String(project.category || "").trim().toLowerCase() === selectedCategory;
+    })
+    .sort((a, b) => {
+      const dateA = Date.parse(a.project.dateAdded || `${a.project.year || "0000"}-01-01`);
+      const dateB = Date.parse(b.project.dateAdded || `${b.project.year || "0000"}-01-01`);
+      return dateB - dateA;
+    });
+}
+
+function renderFileBrowser(filter = activeFilter) {
+  if (!projectGrid) return;
+  if (recoveryObserver) recoveryObserver.disconnect();
+  projectGrid.replaceChildren();
+
+  const folders = [
+    ["all", "ALL PROJECTS", "▦"],
+    ["web", "WEB EXPERIMENTS", "▤"],
+    ["php", "PHP SYSTEMS", "▤"],
+    ["java", "JAVA PROGRAMS", "▤"],
+    ["mobile", "MOBILE", "▤"]
+  ];
+  const catalog = projectsForFilter("all");
+  const files = projectsForFilter(filter);
+
+  const browser = createElement("div", "file-browser");
+  const toolbar = createElement("div", "file-browser-toolbar");
+  const path = createElement("div", "file-browser-path");
+  path.innerHTML = '<span>LOCAL DRIVE</span><b>/</b><strong>PROJECT FILES</strong>';
+  const search = createElement("input", "file-browser-search");
+  search.type = "search";
+  search.placeholder = "Search project files...";
+  search.setAttribute("aria-label", "Search project files");
+  toolbar.append(path, search);
+
+  const body = createElement("div", "file-browser-body");
+  const sidebar = createElement("nav", "file-browser-folders");
+  sidebar.setAttribute("aria-label", "Project folders");
+  sidebar.appendChild(createElement("p", "file-browser-section-label", "FOLDERS"));
+  const count = createElement("span", "file-browser-count", `${files.length} ITEMS`);
+  folders.forEach(([key, label, icon]) => {
+    const total = key === "all" ? catalog.length
+      : catalog.filter(({ project }) => String(project.category || "").toLowerCase() === key).length;
+    const folder = createElement("button", `file-folder${key === filter ? " is-active" : ""}`);
+    folder.type = "button";
+    folder.dataset.folder = key;
+    folder.setAttribute("aria-current", key === filter ? "page" : "false");
+    folder.append(
+      createElement("span", "file-folder-icon", icon),
+      createElement("span", "file-folder-name", label),
+      createElement("span", "file-folder-count", String(total).padStart(2, "0"))
+    );
+    folder.addEventListener("click", () => {
+      activeFilter = key;
+      renderProjects(key);
+    });
+    sidebar.appendChild(folder);
+  });
+
+  const listPanel = createElement("div", "file-browser-list-panel");
+  const listHeader = createElement("div", "file-browser-list-header");
+  listHeader.innerHTML = '<span>NAME</span><span>TYPE</span><span>DATE MODIFIED</span>';
+  const rows = createElement("div", "file-browser-rows");
+  const inspector = createElement("aside", "file-browser-inspector");
+  inspector.setAttribute("aria-label", "Selected project details");
+  listPanel.append(listHeader, rows);
+  body.append(sidebar, listPanel, inspector);
+  browser.append(toolbar, body);
+  projectGrid.appendChild(browser);
+
+  const updateInspector = (project, trigger) => {
+    rows.querySelectorAll(".file-entry").forEach((row) => {
+      const active = row === trigger;
+      row.classList.toggle("is-selected", active);
+      row.setAttribute("aria-pressed", String(active));
+    });
+    inspector.replaceChildren();
+    if (!project) {
+      inspector.append(
+        createElement("div", "file-inspector-icon", "▤"),
+        createElement("span", "file-inspector-kicker", "FILE PREVIEW"),
+        createElement("h3", "", "No file selected"),
+        createElement("p", "file-inspector-empty", "Select a project record to inspect its details.")
+      );
+      return;
+    }
+    inspector.append(
+      createElement("div", "file-inspector-icon", "▤"),
+      createElement("span", "file-inspector-kicker", "PROJECT RECORD"),
+      createElement("h3", "", project.title),
+      createElement("p", "file-inspector-description", project.description || "No description has been added to this record."),
+      createElement("div", "file-inspector-meta", `FILE ID  ${project.id || "UNASSIGNED"}`),
+      createElement("div", "file-inspector-meta", `TYPE  ${project.category || "UNCATEGORIZED"}`),
+      createElement("div", "file-inspector-meta", `STATUS  ${project.status || "RECOVERED"}`)
+    );
+    const open = createElement("button", "file-open-button", "OPEN PROJECT RECORD ↗");
+    open.type = "button";
+    open.addEventListener("click", () => openProjectDetails(project, open));
+    inspector.appendChild(open);
+  };
+
+  const renderRows = (query = "") => {
+    rows.replaceChildren();
+    const normalizedQuery = query.trim().toLowerCase();
+    const visible = files.filter(({ project }) =>
+      `${project.title} ${project.category || ""} ${project.id || ""} ${(project.technologies || []).join(" ")}`
+        .toLowerCase().includes(normalizedQuery)
+    );
+    count.textContent = `${String(visible.length).padStart(2, "0")} ITEMS`;
+    if (!visible.length) {
+      const empty = createElement("div", "file-browser-empty");
+      empty.append(
+        createElement("span", "file-empty-icon", "▱"),
+        createElement("strong", "", normalizedQuery ? "NO MATCHING FILES" : "FOLDER IS EMPTY"),
+        createElement("span", "", normalizedQuery ? "Try another search term." : "No project records are indexed here yet.")
+      );
+      rows.appendChild(empty);
+      updateInspector(null, null);
+      return;
+    }
+    visible.forEach(({ project }) => {
+      const row = createElement("button", "file-entry");
+      row.type = "button";
+      row.setAttribute("aria-pressed", "false");
+      row.append(
+        createElement("span", "file-entry-name", `▤  ${project.title}`),
+        createElement("span", "file-entry-type", (project.category || "FILE").toUpperCase()),
+        createElement("span", "file-entry-date", project.dateAdded || project.year || "—")
+      );
+      row.addEventListener("click", () => updateInspector(project, row));
+      row.addEventListener("dblclick", () => openProjectDetails(project, row));
+      rows.appendChild(row);
+    });
+    const firstRow = rows.querySelector(".file-entry");
+    if (firstRow) updateInspector(visible[0].project, firstRow);
+  };
+
+  const listPanelHeading = createElement("div", "file-browser-list-title");
+  listPanelHeading.append(createElement("strong", "", "PROJECT RECORDS"), count);
+  listPanel.insertBefore(listPanelHeading, listHeader);
+  search.addEventListener("input", () => renderRows(search.value));
+  renderRows();
+}
+
+function renderProjects(filter = activeFilter) {
+  activeFilter = filter;
+  filterContainer?.querySelectorAll("[data-filter]").forEach((button) => {
+    const selected = button.dataset.filter === activeFilter;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  if (projectsSection) projectsSection.dataset.projectView = activeProjectView;
+  if (activeProjectView === "browser") renderFileBrowser(filter);
+  else renderArchiveCarousel(filter);
+}
+
+function setProjectView(view) {
+  activeProjectView = view === "archive" ? "archive" : "browser";
+  const browserSelected = activeProjectView === "browser";
+  projectViewToggle?.classList.toggle("is-browser", browserSelected);
+  projectViewSwitch?.setAttribute("aria-checked", String(browserSelected));
+  projectViewSwitch?.setAttribute(
+    "aria-label",
+    browserSelected ? "Switch to archive carousel" : "Switch to file explorer"
+  );
+  renderProjects(activeFilter);
 }
 
 /* Project Details */
@@ -814,7 +1154,6 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
-  // Keep keyboard focus inside the modal while it is open.
   if (event.key === "Tab") {
     const focusable = archiveModal.querySelectorAll(
       'button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])'
@@ -859,12 +1198,17 @@ if (filterContainer) {
   });
 }
 
+projectViewSwitch?.addEventListener("click", () => {
+  setProjectView(activeProjectView === "browser" ? "archive" : "browser");
+});
+
 /* Mobile Navigation */
 
 function closeNavigation() {
   if (!menuToggle || !navLinks) return;
 
   navLinks.classList.remove("open");
+  deviceSidebar?.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.textContent = "☰";
 }
@@ -872,6 +1216,7 @@ function closeNavigation() {
 if (menuToggle && navLinks) {
   menuToggle.addEventListener("click", () => {
     const open = navLinks.classList.toggle("open");
+    deviceSidebar?.classList.toggle("open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.textContent = open ? "✕" : "☰";
   });
@@ -885,14 +1230,10 @@ if (menuToggle && navLinks) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 680) closeNavigation();
+    if (window.innerWidth > 760) closeNavigation();
   });
 }
 
-/* Footer + Initialization */
-
-if (currentYear) {
-  currentYear.textContent = new Date().getFullYear();
-}
+/* Initialization */
 
 renderProjects();
