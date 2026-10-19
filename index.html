@@ -9,7 +9,7 @@
   <title>PORTFOLIO // Project Archive</title>
 
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="script.js" type="module"></script>
 </head>
 
 <body>
@@ -199,32 +199,57 @@
           </section>
 
           <section class="section section-alt" id="about">
-            <div class="container narrow-container">
+            <div class="container">
+              <div class="section-heading evidence-heading">
+                <p class="eyebrow">02 // PERSONNEL DATABASE</p>
+                <h2>Personnel Record: The Operator</h2>
+                <p>Recovered fragments connected into a working profile.</p>
+              </div>
 
-              <p class="eyebrow">02 // PERSONNEL DATABASE</p>
+              <div class="evidence-board" aria-label="Personnel evidence board">
+                <svg class="evidence-connections" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M280 160 C390 160 370 260 485 260" />
+                  <path d="M720 155 C610 155 635 260 515 260" />
+                  <path d="M500 310 C500 360 350 365 300 405" />
+                  <path d="M500 310 C500 360 650 365 700 405" />
+                </svg>
 
-              <h2>Personnel Record: The Operator</h2>
+                <article class="evidence-note evidence-note-identity">
+                  <span class="evidence-pin" aria-hidden="true"></span>
+                  <p class="evidence-label">SUBJECT // IDENTITY</p>
+                  <h3>The Operator</h3>
+                  <p>Identity record partially recovered. A developer interested in building useful digital experiences,
+                    exploring technologies, and turning ideas into working projects.</p>
+                  <span class="evidence-reference">REF: PERSONNEL-01</span>
+                </article>
 
-              <p>
-                Identity record partially recovered. I am a developer
-                interested in building useful digital experiences,
-                exploring technologies, and turning ideas into working
-                projects.
-              </p>
+                <article class="evidence-note evidence-note-motivation">
+                  <span class="evidence-pin" aria-hidden="true"></span>
+                  <p class="evidence-label">OBSERVED // MOTIVE</p>
+                  <p>This archive documents the systems I build, the problems I investigate, and the skills I develop
+                    along the way.</p>
+                  <span class="evidence-reference">SOURCE: PROJECT ARCHIVE</span>
+                </article>
 
-              <p>
-                This archive documents my progress: the systems I build,
-                the problems I investigate, and the skills I develop along
-                the way. Every project is another record recovered from
-                the unknown.
-              </p>
+                <div class="evidence-center" aria-hidden="true">
+                  <span>?</span>
+                  <small>SUBJECT<br>UNKNOWN</small>
+                </div>
 
-              <p class="hero-note">
-                CLASSIFICATION: DECLASSIFIED
-                <span> // </span>
-                PERSONNEL STATUS: ACTIVE
-              </p>
+                <article class="evidence-note evidence-note-status">
+                  <span class="evidence-pin" aria-hidden="true"></span>
+                  <p class="evidence-label">CURRENT STATUS</p>
+                  <p class="evidence-status">ACTIVE <i></i></p>
+                  <span class="evidence-reference">CLASSIFICATION: DECLASSIFIED</span>
+                </article>
 
+                <article class="evidence-note evidence-note-trail">
+                  <span class="evidence-pin" aria-hidden="true"></span>
+                  <p class="evidence-label">DEVELOPMENT TRAIL</p>
+                  <p>Every project is another record recovered from the unknown.</p>
+                  <a href="#projects">REVIEW PROJECT FILES <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
             </div>
           </section>
 

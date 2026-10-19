@@ -1,0 +1,145 @@
+/* Responsiveness */
+
+@media (max-width: 850px) {
+  .navbar {
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero-content {
+    padding-block: 70px;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 32px, var(--container));
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .navbar {
+    min-height: 70px;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 9px 16px 15px;
+    background: #0b1320;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 12px 5px;
+    font-size: 12px;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-content {
+    padding-block: 65px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 53px);
+  }
+
+  .intro-output {
+    font-size: 11px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 320px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-filters {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .filter-button {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+  }
+
+  .section-heading h2,
+  .narrow-container h2,
+  .contact-content h2 {
+    font-size: 31px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .terminal-cursor {
+    animation: none;
+  }
+
+  #cursor-scanner {
+    display: none;
+  }
+
+  #project-grid .archive-card.archive-recover-pending,
+  #project-grid .archive-card.archive-recovered {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

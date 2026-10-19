@@ -1,0 +1,255 @@
+/* Device desktop interface */
+
+.device-app {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  overflow: clip;
+  background: linear-gradient(135deg, #0a111b, #080d16 45%, #0a111a);
+}
+
+.device-app .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #080d16f2;
+  border-bottom: 1px solid #31445b;
+  backdrop-filter: blur(16px);
+}
+
+.device-app .navbar {
+  width: 100%;
+  max-width: none;
+  min-height: 70px;
+  padding-inline: 26px;
+}
+
+.device-status-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  margin-left: auto;
+  color: #71849a;
+  font: 9px var(--mono);
+  letter-spacing: .07em;
+}
+
+.device-status-bar span:first-child {
+  color: var(--green);
+}
+
+.device-status-bar .status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.device-app .menu-toggle {
+  display: none;
+}
+
+.device-workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: calc(100vh - 70px);
+  min-height: calc(100dvh - 70px);
+}
+
+.device-sidebar {
+  position: sticky;
+  top: 70px;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 18px;
+  height: calc(100vh - 70px);
+  height: calc(100dvh - 70px);
+  min-height: 550px;
+  padding: 24px 14px 18px;
+  background: linear-gradient(180deg, #0b1420, #09111b);
+  border-right: 1px solid #26384d;
+}
+
+.device-rail-label {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  color: #60748c;
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+
+.device-rail-label span {
+  color: var(--blue);
+}
+
+.device-sidebar nav {
+  width: 100%;
+}
+
+.device-sidebar .nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  list-style: none;
+}
+
+.device-sidebar .nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 43px;
+  padding: 9px 10px;
+  color: #8293a8;
+  border: 1px solid transparent;
+  font-size: 11px;
+  transition: color .2s, background .2s, border-color .2s;
+}
+
+.device-sidebar .nav-links a::after {
+  display: none;
+}
+
+.device-sidebar .nav-links a:hover,
+.device-sidebar .nav-links a.active {
+  color: var(--blue-light);
+  background: linear-gradient(90deg, #58a6ff18, #58a6ff04);
+  border-color: #58a6ff30;
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #6d9dcc;
+  background: #58a6ff0b;
+  border: 1px solid #58a6ff20;
+  font: 14px var(--mono);
+}
+
+.device-storage-card {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding: 13px 12px;
+  background: #0d1724;
+  border: 1px solid #26384d;
+}
+
+.storage-label,
+.storage-state,
+.storage-build {
+  color: #6e8198;
+  font: 8px var(--mono);
+  letter-spacing: .07em;
+}
+
+.storage-meter {
+  height: 3px;
+  background: #1b2a3b;
+}
+
+.storage-meter i {
+  display: block;
+  width: 68%;
+  height: 100%;
+  background: var(--blue);
+  box-shadow: 0 0 8px #58a6ff66;
+}
+
+.storage-state {
+  color: var(--green);
+}
+
+.storage-state .status-dot {
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+}
+
+.storage-build {
+  color: #4f6278;
+}
+
+.device-sidebar-footer {
+  padding: 0 12px;
+  color: #4d6076;
+  font: 8px/1.8 var(--mono);
+  letter-spacing: .1em;
+}
+
+.device-screen {
+  min-width: 0;
+  min-height: calc(100vh - 70px);
+  min-height: calc(100dvh - 70px);
+  outline: none;
+}
+
+.screen-toolbar {
+  position: sticky;
+  top: 70px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 39px;
+  padding: 0 clamp(20px, 3vw, 38px);
+  color: #7890aa;
+  background: #0c1521f2;
+  border-bottom: 1px solid #24364c;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+  backdrop-filter: blur(12px);
+}
+
+.screen-toolbar span:last-child {
+  color: #56876f;
+}
+
+.screen-toolbar i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.device-screen>section {
+  min-height: calc(100vh - 109px);
+  min-height: calc(100dvh - 109px);
+  padding: 72px clamp(24px, 5vw, 70px);
+}
+
+.device-screen>section[hidden] {
+  display: none !important;
+}
+
+.device-screen.is-ready>section:not([hidden]) {
+  animation: screen-mount .32s ease-out both;
+}
+
+@keyframes screen-mount {
+  from {
+    opacity: .35;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.device-screen>.hero {
+  min-height: calc(100vh - 109px);
+  min-height: calc(100dvh - 109px);
+}
+
+.device-screen .hero-content {
+  width: min(1120px, 100%);
+  padding-block: clamp(24px, 5vh, 54px);
+}

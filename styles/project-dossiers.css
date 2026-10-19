@@ -1,0 +1,236 @@
+/* Dossier details */
+
+.dossier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+  font: 9px var(--mono);
+}
+
+.dossier-id {
+  color: var(--blue);
+  letter-spacing: 0.07em;
+}
+
+.dossier-status {
+  color: var(--green);
+  font: 9px var(--mono);
+}
+
+.project-image {
+  display: grid;
+  place-items: center;
+  min-height: 125px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  color: #58a6ff8c;
+  background:
+    radial-gradient(ellipse at center, #18365a70, transparent 70%),
+    #080f1a;
+  border: 1px solid #24364c;
+  font: 28px var(--mono);
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 125px;
+  max-height: 210px;
+  margin: 0;
+  object-fit: cover;
+}
+
+.project-info h3 {
+  color: var(--text);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0;
+}
+
+.project-tag {
+  padding: 4px 8px;
+  color: var(--blue-light);
+  background: #58a6ff0c;
+  border: 1px solid #58a6ff35;
+  font: 9px var(--mono);
+}
+
+.dossier-clearance {
+  padding-top: 10px;
+  border-top: 1px solid #24364c;
+  color: var(--amber) !important;
+  font: 9px var(--mono) !important;
+  letter-spacing: 0.06em;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.project-unavailable {
+  margin: 13px 0 0 !important;
+  color: #667a91 !important;
+  font: 9px var(--mono) !important;
+}
+
+.archive-empty {
+  grid-column: 1 / -1;
+  padding: 35px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+}
+
+.archive-empty h3 {
+  margin-bottom: 8px;
+  color: var(--blue);
+  font: 12px var(--mono);
+}
+
+.archive-empty p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#project-grid {
+  display: block !important;
+  min-width: 0;
+  width: 100%;
+}
+
+#project-grid .archive-toolbar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+#project-grid .archive-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+#project-grid .archive-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 340px);
+  grid-template-columns: none;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+}
+
+#project-grid .archive-card {
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  #project-grid .archive-carousel {
+    grid-auto-columns: 88%;
+  }
+}
+
+/* Project info image carousel */
+
+.archive-gallery {
+  width: 100%;
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid rgba(103, 169, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(7, 13, 28, 0.8);
+}
+
+.archive-gallery-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #050914;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.archive-gallery-caption {
+  margin: 10px 0;
+  color: #91a9c9;
+  font: 0.72rem monospace;
+  letter-spacing: 0.12em;
+}
+
+.archive-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.archive-gallery-arrow {
+  min-width: 42px;
+  min-height: 38px;
+  border: 1px solid rgba(103, 169, 255, 0.4);
+  border-radius: 6px;
+  color: #dceaff;
+  background: #111d32;
+  cursor: pointer;
+}
+
+.archive-gallery-arrow:hover:not(:disabled) {
+  background: #1c3455;
+}
+
+.archive-gallery-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.archive-gallery-counter {
+  color: #9bbce8;
+  font: 0.85rem monospace;
+}
+
+.archive-gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+}
+
+.archive-gallery-thumb {
+  flex: 0 0 100px;
+  padding: 3px;
+  border: 1px solid #293953;
+  border-radius: 6px;
+  background: #080e1b;
+  cursor: pointer;
+}
+
+.archive-gallery-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.archive-gallery-thumb.active {
+  border-color: #72b7ff;
+  box-shadow: 0 0 0 1px #72b7ff;
+}
