@@ -1,5 +1,42 @@
 /* Responsiveness */
 
+.device-screen > #home,
+.device-screen > #projects,
+.device-screen > #about {
+  padding-block: clamp(20px, 3vh, 32px);
+}
+
+@media (max-width: 620px) {
+  .evidence-board {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 18px;
+    padding: 24px 16px;
+  }
+
+  .evidence-connections {
+    display: none;
+  }
+
+  .evidence-note-identity,
+  .evidence-note-motivation,
+  .evidence-note-status,
+  .evidence-note-trail {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .evidence-center {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100px;
+    height: 120px;
+  }
+}
+
 @media (max-width: 850px) {
   .navbar {
     gap: 15px;

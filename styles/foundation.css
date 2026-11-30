@@ -93,6 +93,10 @@ button {
   padding: 100px 0;
 }
 
+.single-line {
+  white-space: nowrap;
+}
+
 .section-alt {
   position: relative;
   background: linear-gradient(135deg,

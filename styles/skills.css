@@ -1,6 +1,7 @@
 /* Technical Capability */
 
 .skills-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -15,21 +16,22 @@
 }
 
 .skill-card::before {
-  content: "MODULE // ACTIVE";
+  content: "MODULE // ENCRYPTED";
   display: block;
   margin-bottom: 21px;
-  color: var(--green);
+  color: #77899c;
   font: 9px var(--mono);
   letter-spacing: 0.08em;
 }
 
-.skill-card::after {
-  content: "↗";
-  position: absolute;
-  top: 18px;
-  right: 20px;
-  color: #506984;
-  font: 18px var(--mono);
+.skill-card.is-decoding::before {
+  content: "DECODING LABEL...";
+  color: var(--amber);
+}
+
+.skill-card.is-decoded::before {
+  content: "MODULE // DECODED";
+  color: var(--green);
 }
 
 .skill-card:hover {
@@ -50,6 +52,13 @@
 
 /* Communications */
 
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 96px);
+}
+
 .contact-content {
   position: relative;
   padding-block: 15px;
@@ -59,6 +68,11 @@
   max-width: 600px;
 }
 
+.contact-content .is-scrambling {
+  color: var(--blue-light);
+  text-shadow: 0 0 12px #58a6ff45;
+}
+
 .contact-content>p:not(.eyebrow) {
   margin-bottom: 25px;
 }
@@ -66,3 +80,160 @@
 .contact-content .button {
   margin-top: 2px;
 }
+
+.github-access-panel {
+  position: relative;
+  padding: 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(#83a6c009 1px, transparent 1px),
+    linear-gradient(90deg, #83a6c009 1px, transparent 1px),
+    #0b1420;
+  background-size: 20px 20px;
+  border: 1px solid #314860;
+  box-shadow: inset 0 0 35px #02060a99, 0 16px 40px #0003;
+}
+
+.access-panel-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  color: #8497aa;
+  border-bottom: 1px solid #26384c;
+  font: 8px var(--mono);
+  letter-spacing: 0.07em;
+}
+
+.access-lock-status {
+  min-height: 18px;
+  margin: 18px 0 10px;
+  color: var(--amber);
+  font: 8px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.access-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 90px;
+  margin-bottom: 16px;
+  background: #080f18;
+  border: 1px solid #26384c;
+}
+
+.access-code i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 42px;
+  color: #52677a;
+  background: #101a25;
+  border: 1px solid #314860;
+  font: normal 15px var(--mono);
+}
+
+.access-code i.is-entered {
+  color: var(--green);
+  border-color: #367657;
+  box-shadow: 0 0 12px #65d6a322;
+  animation: access-key-enter 0.25s ease-out both;
+}
+
+.access-code span {
+  align-self: end;
+  margin: 0 0 23px 4px;
+  color: #667b8f;
+  font: 7px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.access-key-button,
+.github-profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  color: var(--blue-light);
+  background: #11243a;
+  border: 1px solid #426b93;
+  font: 9px var(--mono);
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.access-key-button:hover:not(:disabled),
+.access-key-button:focus-visible {
+  background: #18304a;
+  border-color: var(--blue);
+}
+
+.access-key-button:focus-visible,
+.github-profile-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.access-key-button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.github-profile-link[hidden] {
+  display: none;
+}
+
+.github-access-panel.is-unlocked .access-lock-status {
+  color: var(--green);
+}
+
+.github-access-panel.is-unlocked .access-code {
+  border-color: #367657;
+}
+
+.github-access-panel.is-unlocked .access-key-button {
+  display: none;
+}
+
+.github-profile-link {
+  margin-top: 10px;
+  color: var(--green);
+  background: #0c2019;
+  border-color: #367657;
+}
+
+.github-profile-link:hover {
+  background: #112c21;
+  border-color: var(--green);
+}
+
+@keyframes access-key-enter {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-code i.is-entered {
+    animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+

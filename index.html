@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A portfolio of software projects, digital experiments, and research.">
 
-  <title>PORTFOLIO // Project Archive</title>
+  <title>Project Archive</title>
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" type="module"></script>
@@ -54,7 +54,7 @@
     <div class="device-app">
       <header class="site-header">
         <div class="navbar container">
-          <a href="#home" class="logo">PORTFOLIO<span>✳</span></a>
+          <a href="#home" class="logo"><span>✳</span></a>
           <div class="device-status-bar">
             <span><i class="status-dot"></i>DEVICE ONLINE</span>
             <span>LOCAL NODE 07</span>
@@ -74,9 +74,9 @@
               <li><a href="#projects" data-screen-label="LOCAL DRIVE // PROJECT FILES"><span
                     class="nav-icon">▤</span>Project Files</a></li>
               <li><a href="#about" data-screen-label="USER DATA // OPERATOR RECORD"><span
-                    class="nav-icon">◉</span>Operator Record</a></li>
+                    class="nav-icon">◉</span>Identity File</a></li>
               <li><a href="#skills" data-screen-label="SYSTEM // CAPABILITY REPORT"><span
-                    class="nav-icon">▦</span>System Report</a></li>
+                    class="nav-icon">▦</span>Skillset</a></li>
               <li><a href="#contact" data-screen-label="UPLINK // TRANSMISSION"><span
                     class="nav-icon">⌁</span>Contact</a></li>
             </ul>
@@ -108,21 +108,17 @@
                   </div>
 
                   <div class="profile-identity">
-                    <div class="profile-avatar" aria-hidden="true"><span>✳</span><i></i></div>
+                    <div class="profile-avatar" aria-hidden="true"><span>?</span><i></i></div>
                     <div>
-                      <p class="profile-id-label">PORTABLE ARCHIVE USER</p>
-                      <h1>Developer</h1>
+                      <h1 class="profile-name">DOMINIC</h1>
+                      <p class="profile-role">Developer</p>
                     </div>
                   </div>
 
                   <div class="profile-facts">
-                    <div><span>BUILDING</span><strong>Web & software projects</strong></div>
-                    <div><span>APPROACH</span><strong>Learn <i>→</i> Build <i>→</i> Improve</strong></div>
-                  </div>
-
-                  <div class="profile-stack-label">CURRENT TOOLKIT</div>
-                  <div class="profile-stack" aria-label="Technologies: HTML, CSS, JavaScript, PHP, Java, Git">
-                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Java</span><span>Git</span>
+                    <div><span>INTERESTS</span><strong>WEB, SOFTWARE &amp; GAME DEVELOPMENT</strong></div>
+                    <div class="profile-quote"><span>QUOTE</span><strong>“Debugging: being the detective in a crime
+                        where you’re also the culprit.”</strong></div>
                   </div>
 
                   <a class="profile-card-link" href="#about">OPEN FULL PROFILE <span aria-hidden="true">↗</span></a>
@@ -143,7 +139,7 @@
             </div>
           </section>
 
-          <section class="section" id="projects" data-project-view="browser">
+          <section class="section" id="projects">
             <div class="container">
 
               <div class="section-heading">
@@ -155,36 +151,25 @@
                 </p>
               </div>
 
-              <div class="project-view-controls">
-                <div class="project-view-toggle is-browser" id="project-view-toggle">
-                  <span class="project-view-label">ARCHIVE CAROUSEL</span>
-                  <button class="project-view-switch" id="project-view-switch" type="button" role="switch"
-                    aria-checked="true" aria-label="Switch to archive carousel">
-                    <span class="project-view-switch-track"><span></span></span>
-                  </button>
-                  <span class="project-view-label">FILE EXPLORER</span>
-                </div>
-              </div>
-
               <div class="project-filters" id="project-filters">
                 <button class="filter-button active" data-filter="all">
                   All Records
                 </button>
 
-                <button class="filter-button" data-filter="web">
-                  Web Experiments
+                <button class="filter-button" data-filter="WEB">
+                  Web
                 </button>
 
-                <button class="filter-button" data-filter="php">
-                  PHP Systems
+                <button class="filter-button" data-filter="APPLICATION">
+                  Application
                 </button>
 
-                <button class="filter-button" data-filter="java">
-                  Java Programs
-                </button>
-
-                <button class="filter-button" data-filter="mobile">
+                <button class="filter-button" data-filter="MOBILE">
                   Mobile
+                </button>
+
+                <button class="filter-button" data-filter="GAME">
+                  Game
                 </button>
               </div>
 
@@ -202,8 +187,11 @@
             <div class="container">
               <div class="section-heading evidence-heading">
                 <p class="eyebrow">02 // PERSONNEL DATABASE</p>
-                <h2>Personnel Record: The Operator</h2>
-                <p>Recovered fragments connected into a working profile.</p>
+                <h2> The Person Behind the Projects</h2>
+                <p class="single-line">
+                  Recovered details about the developer behind these projects, including their interests and current
+                  goals.
+                </p>
               </div>
 
               <div class="evidence-board" aria-label="Personnel evidence board">
@@ -217,7 +205,7 @@
                 <article class="evidence-note evidence-note-identity">
                   <span class="evidence-pin" aria-hidden="true"></span>
                   <p class="evidence-label">SUBJECT // IDENTITY</p>
-                  <h3>The Operator</h3>
+                  <h3>The Developer</h3>
                   <p>Identity record partially recovered. A developer interested in building useful digital experiences,
                     exploring technologies, and turning ideas into working projects.</p>
                   <span class="evidence-reference">REF: PERSONNEL-01</span>
@@ -225,10 +213,9 @@
 
                 <article class="evidence-note evidence-note-motivation">
                   <span class="evidence-pin" aria-hidden="true"></span>
-                  <p class="evidence-label">OBSERVED // MOTIVE</p>
-                  <p>This archive documents the systems I build, the problems I investigate, and the skills I develop
-                    along the way.</p>
-                  <span class="evidence-reference">SOURCE: PROJECT ARCHIVE</span>
+                  <p class="evidence-label">CURRENT OBJECTIVE</p>
+                  <p>Building projects that solve real problems.</p>
+                  <span class="evidence-reference">MOTIVE: MAKE IDEAS USEFUL</span>
                 </article>
 
                 <div class="evidence-center" aria-hidden="true">
@@ -238,16 +225,16 @@
 
                 <article class="evidence-note evidence-note-status">
                   <span class="evidence-pin" aria-hidden="true"></span>
-                  <p class="evidence-label">CURRENT STATUS</p>
-                  <p class="evidence-status">ACTIVE <i></i></p>
-                  <span class="evidence-reference">CLASSIFICATION: DECLASSIFIED</span>
+                  <p class="evidence-label">THREAT LEVEL</p>
+                  <p class="evidence-status">DEPENDS ON THE DEADLINE</p>
+                  <span class="evidence-reference">RISK RISES AS DEADLINES APPROACH</span>
                 </article>
 
                 <article class="evidence-note evidence-note-trail">
                   <span class="evidence-pin" aria-hidden="true"></span>
-                  <p class="evidence-label">DEVELOPMENT TRAIL</p>
-                  <p>Every project is another record recovered from the unknown.</p>
-                  <a href="#projects">REVIEW PROJECT FILES <span aria-hidden="true">↗</span></a>
+                  <p class="evidence-label">UNFINISHED QUEST</p>
+                  <p>Build a game worth getting lost in.</p>
+                  <span class="evidence-reference">WORLD STATUS: YET TO BE BUILT</span>
                 </article>
               </div>
             </div>
@@ -258,7 +245,7 @@
 
               <div class="section-heading">
                 <p class="eyebrow">03 // SYSTEM ANALYSIS</p>
-                <h2>Technical Capability Report</h2>
+                <h2>Skills & Technologies</h2>
                 <p>
                   A record of the technologies, tools, and systems
                   used throughout the development process.
@@ -268,23 +255,25 @@
               <div class="skills-grid">
 
                 <article class="skill-card">
-                  <h3>Interface Systems</h3>
-                  <p>HTML · CSS · JavaScript</p>
+                  <h3 data-label="Web & Software Development" aria-label="Web & Software Development">Web & Software
+                    Development</h3>
+                  <p>HTML · CSS · JavaScript React · Java · Python · PHP</p>
                 </article>
 
                 <article class="skill-card">
-                  <h3>Backend Operations</h3>
-                  <p>PHP · Databases</p>
+                  <h3 data-label="Data & AI" aria-label="Data & AI">Data & AI</h3>
+                  <p>SQL · MongoDB · Google Colab · Roboflow</p>
                 </article>
 
                 <article class="skill-card">
-                  <h3>Programming Research</h3>
-                  <p>Java · Problem Solving</p>
+                  <h3 data-label="Design & Prototyping" aria-label="Design & Prototyping">Design & Prototyping</h3>
+                  <p>Figma · Canva</p>
                 </article>
 
                 <article class="skill-card">
-                  <h3>Development Tools</h3>
-                  <p>Git · GitHub · VS Code</p>
+                  <h3 data-label="Development Tools & Version Control" aria-label="Development Tools & Version Control">
+                    Development Tools & Version Control</h3>
+                  <p>Visual Studio Code · IntelliJ IDEA · Git · Github </p>
                 </article>
 
               </div>
@@ -297,21 +286,32 @@
           </section>
 
           <section class="section section-alt" id="contact">
-            <div class="container contact-content">
+            <div class="container contact-layout">
+              <div class="contact-content">
+                <p class="eyebrow">04 // OUTGOING TRANSMISSION</p>
+                <h2 id="contact-heading" data-copy="A signal from beyond the archive?"
+                  aria-label="A signal from beyond the archive?">A signal from beyond the archive?</h2>
+                <p id="contact-message" data-copy="Want to follow what I’m building? Find my projects on GitHub."
+                  aria-label="Want to follow what I’m building? Find my projects on GitHub.">
+                  Want to follow what I’m building? Find my projects on GitHub.
+                </p>
+              </div>
 
-              <p class="eyebrow">04 // OUTGOING TRANSMISSION</p>
-
-              <h2>A signal from beyond the archive?</h2>
-
-              <p>
-                The device is still receiving signals. For collaborations, opportunities,
-                or questions, initiate contact below.
-              </p>
-
-              <a href="https://github.com/" class="button button-primary" target="_blank" rel="noopener noreferrer">
-                Open GitHub Profile ↗
-              </a>
-
+              <aside class="github-access-panel" aria-label="GitHub profile access key">
+                <div class="access-panel-top"><span>SECURE LINK // GITHUB</span><span>NODE 07</span></div>
+                <p class="access-lock-status" id="github-lock-status" role="status" aria-live="polite">LINK LOCKED //
+                  ACCESS KEY REQUIRED</p>
+                <div class="access-code" id="github-access-code" aria-hidden="true">
+                  <i>?</i><i>?</i><i>?</i><i>?</i><span>ENTER</span>
+                </div>
+                <button class="access-key-button" id="github-access-button" type="button">REVEAL ACCESS KEY</button>
+                <a class="github-profile-link" id="github-profile-link" href="https://github.com/" target="_blank"
+                  rel="noopener noreferrer" hidden>OPEN GITHUB PROFILE ↗</a>
+                <noscript>
+                  <a class="github-profile-link" href="https://github.com/" target="_blank"
+                    rel="noopener noreferrer">OPEN GITHUB PROFILE ↗</a>
+                </noscript>
+              </aside>
             </div>
           </section>
 

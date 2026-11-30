@@ -1,37 +1,211 @@
 (() => {
   const projects = [
     {
-      id: "AS-001",
-      title: "",
-      category: "",
-      description: "",
-      longDescription: "",
-      technologies: [],
-      features: [],
-      image: "",
+      id: "FILE-005",
+      title: "PathoraAI",
+      category: "WEB",
+      description: "A progressive web application that classifies skin cancer images as benign or malignant.",
+      longDescription:
+        "A skin cancer classification application built with React. Its AI model was trained using YOLO and Roboflow to classify images as benign or malignant.",
+      technologies: ["React", "YOLO", "Roboflow"],
+      features: [
+        "Skin cancer image classification",
+        "Benign or malignant predictions",
+        "AI model training with YOLO and Roboflow"
+      ],
+      image: "assets/PathoraAI/login.png",
       screenshots: [],
-      role: "",
-      challenges: "",
-      outcome: "",
       demo: "",
-      source: "",
+      status: "Completed",
+      year: "2025",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-001",
+      title: "Document Tracker System",
+      category: "WEB",
+      description: "A system that helps departments within a school send and track documents.",
+      longDescription: "Designed to support document handoffs across departments. It helps teams send and receive shared documents as they move through the organization.",
+      technologies: ["HTML", "CSS", "JavaScript"],
+      features: [
+        "Document submission between departments",
+        "Document status tracking",
+        "Centralized document records"
+      ],
+      image: "assets/Document Tracker/Document 1.png",
+      screenshots: [],
+      demo: "",
+      status: "Completed",
+      year: "2023",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-003",
+      title: "Inventory Management System",
+      category: "Application",
+      description: "A school equipment tracker for monitoring items borrowed by students.",
+      longDescription: "Built to help a school keep track of equipment students borrow. It provides an organized way to monitor borrowed items and their loan records.",
+      technologies: ["Java"],
+      features: [
+        "Equipment inventory records",
+        "Student borrowing records",
+        "Borrowing status monitoring"
+      ],
+      image: "assets/Inventory Management System/login.png",
+      screenshots: ["assets/Inventory Management System/borrowing.png", "assets/Inventory Management System/equipment.png", "assets/Inventory Management System/requests.png", "assets/Inventory Management System/return.png"],
+      demo: "",
+      status: "Completed",
+      year: "2024",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-002",
+      title: "Calorizz",
+      category: "WEB",
+      description: "A personal health tracker for calories, BMI, body weight, and food intake.",
+      longDescription: "Combines calorie and food tracking with BMI checks and weight logging in one place, helping users keep track of their health information over time.",
+      technologies: ["HTML", "CSS", "JavaScript"],
+      features: [
+        "Calorie tracking",
+        "BMI calculation",
+        "Weight and food logging"
+      ],
+      image: "assets/Health Management/Home.png",
+      screenshots: [],
+      demo: "",
+      status: "Completed",
+      year: "2024",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-004",
+      title: "Wordy Game",
+      category: "GAME",
+      description: "A word game that connects Java and Python components through CORBA.",
+      longDescription: "This project uses CORBA to let Java and Python communicate with each other as part of a word game, exploring how components written in different languages can work together.",
+      technologies: ["Java", "Python", "CORBA"],
+      features: [
+        "Word-based gameplay",
+        "Java and Python integration",
+        "Cross-language communication through CORBA"
+      ],
+      image: "assets/WordyGame/login.png",
+      screenshots: ["assets/WordyGame/home.png", "assets/WordyGame/queue.png", "assets/WordyGame/in game.png", "assets/WordyGame/winner.png", "assets/WordyGame/game winner.png"],
+      demo: "",
+      status: "Completed",
+      year: "2024",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-006",
+      title: "Tweeter",
+      category: "WEB",
+      description: "A Twitter-inspired social media application built with PHP and Blade.",
+      longDescription: "Users can create and view short posts in a shared feed. The project uses PHP for its server-side logic and Blade to render the interface.",
+      technologies: ["PHP", "Laravel", "Blade"],
+      features: [
+        "Short-post publishing",
+        "Shared post feed",
+        "PHP-powered application"
+      ],
+      image: "assets/Tweeter/Home.png",
+      screenshots: [],
+      demo: "",
+      status: "Completed",
+      year: "2026",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-007",
+      title: "Elden Ring Email Template",
+      category: "WEB",
+      description: "An email template inspired by Elden Ring’s dark fantasy world.",
+      longDescription: "A themed email design that uses Elden Ring as its visual inspiration, presenting game-related content in a focused, atmospheric layout.",
+      technologies: ["PHP", "Laravel", "Blade"],
+      features: [
+        "Elden Ring-inspired visual theme",
+        "Email content layout",
+        "Responsive design"
+      ],
+      image: "assets/Elden Ring/1.png",
+      screenshots: [],
+      demo: "",
+      status: "Completed",
+      year: "2026",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-008",
+      title: "Sekiro Email Template",
+      category: "WEB",
+      description: "An email template inspired by Sekiro’s world and visual style.",
+      longDescription: "A themed email design based on Sekiro, using its samurai setting as inspiration for the presentation and overall atmosphere.",
+      technologies: ["PHP", "Laravel", "Blade"],
+      features: [
+        "Sekiro-inspired visual theme",
+        "Email content layout",
+        "Responsive design"
+      ],
+      image: "assets/Sekiro/1.png",
+      screenshots: ["assets/Sekiro/2.png"],
+      demo: "",
+      status: "Completed",
+      year: "2026",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-009",
+      title: "Red Dead Redemption 2 Brochure",
+      category: "WEB",
+      description: "A brochure inspired by Red Dead Redemption 2 and its American frontier setting.",
+      longDescription: "A themed brochure presenting Red Dead Redemption 2 through a western-inspired visual layout, drawing on the game’s frontier atmosphere.",
+      technologies: ["PHP", "Laravel", "Blade"],
+      features: [
+        "Red Dead Redemption 2-inspired theme",
+        "Brochure-style content layout",
+        "Frontier-inspired visual design"
+      ],
+      image: "assets/Red Dead Brochure/1.png",
+      screenshots: ["assets/Red Dead Brochure/2.png", "assets/Red Dead Brochure/3.png"],
+      demo: "",
+      status: "Completed",
+      year: "2026",
+      dateAdded: "2026-10-19"
+    },
+    {
+      id: "FILE-010",
+      title: "Red Dead Redemption 2 Fan Site",
+      category: "WEB",
+      description: "A fan website dedicated to the game Red Dead redemption 2.",
+      longDescription: "A fan-made website celebrating Red Dead Redemption 2, bringing together game-related information in a western-inspired design that reflects the world and atmosphere of the game.",
+      technologies: ["HTML", "CSS", "Javascript"],
+      features: [
+        "Red Dead Redemption 2-inspired theme",
+        "Brochure-style content layout",
+        "Frontier-inspired visual design"
+      ],
+      image: "assets/Red Dead Website/1.png",
+      screenshots: ["assets/Red Dead Website/2.png", "assets/Red Dead Website/3.png", "assets/Red Dead Website/4.png", "assets/Red Dead Website/5.png"],
+      demo: "",
       status: "Completed",
       year: "2026",
       dateAdded: "2026-10-19"
     }
   ];
 
-
   const projectGrid = document.getElementById("project-grid");
   const filterContainer = document.getElementById("project-filters");
-  const projectViewToggle = document.getElementById("project-view-toggle");
-  const projectViewSwitch = document.getElementById("project-view-switch");
-  const projectsSection = document.getElementById("projects");
   let activeFilter = "all";
-  let activeProjectView = "browser";
   let lastFocusedElement = null;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let recoveryObserver = null;
+  let archiveResizeHandler = null;
+
+  function clearArchiveResizeHandler() {
+    if (!archiveResizeHandler) return;
+    window.removeEventListener("resize", archiveResizeHandler);
+    archiveResizeHandler = null;
+  }
 
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     recoveryObserver = new IntersectionObserver((entries, observer) => {
@@ -53,28 +227,27 @@
   archiveModal.setAttribute("aria-hidden", "true");
 
   archiveModal.innerHTML = `
-      <section
-          class="archive-dialog"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="archive-detail-title"
-          tabindex="-1"
-      >
-          <div class="archive-modal-top">
-              <span class="archive-modal-label">PROJECT DOSSIER</span>
-              <button class="archive-close" type="button" aria-label="Close project details">✕</button>
-          </div>
-          <div id="archive-detail-content"></div>
-      </section>
+    <section
+      class="archive-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="archive-detail-title"
+      tabindex="-1"
+    >
+      <div class="archive-modal-top">
+        <span class="archive-modal-label">PROJECT DOSSIER</span>
+        <button class="archive-close" type="button" aria-label="Close project details">✕</button>
+      </div>
+      <div id="archive-detail-content"></div>
+    </section>
   `;
 
   document.body.appendChild(archiveModal);
 
-  const archiveDialog = archiveModal.querySelector(".archive-dialog");
   const archiveDetailContent = document.getElementById("archive-detail-content");
   const archiveCloseButton = archiveModal.querySelector(".archive-close");
 
-  /* Helpers */
+  // Keep element creation and dossier sections consistent across project records.
   function createElement(tag, className, text) {
     const element = document.createElement(tag);
 
@@ -96,11 +269,9 @@
     }
 
     parent.appendChild(section);
-    return section;
   }
 
-  /* Create card */
-
+  // Build a project card that opens its matching dossier.
   function createProjectCard(project, index) {
     const card = createElement("button", "archive-card");
     if (recoveryObserver) {
@@ -113,7 +284,7 @@
 
     const top = createElement("div", "archive-card-top");
     top.append(
-      createElement("span", "archive-file-id", `FILE // ${project.id || `AS-${String(index + 1).padStart(3, "0")}`}`),
+      createElement("span", "archive-file-id", ` ${project.id || `AS-${String(index + 1).padStart(3, "0")}`}`),
       createElement("span", "archive-status", project.status || "RECOVERED")
     );
 
@@ -162,11 +333,11 @@
     return card;
   }
 
-  /* Render Carousel */
-
+  // Render the archive view and sync its controls with horizontal scrolling.
   function renderArchiveCarousel(filter = activeFilter) {
     if (!projectGrid) return;
 
+    clearArchiveResizeHandler();
     activeFilter = filter;
     if (recoveryObserver) recoveryObserver.disconnect();
     projectGrid.replaceChildren();
@@ -236,7 +407,8 @@
     projectGrid.append(toolbar, carousel);
 
     requestAnimationFrame(updateControls);
-    window.addEventListener("resize", updateControls, { passive: true });
+    archiveResizeHandler = updateControls;
+    window.addEventListener("resize", archiveResizeHandler, { passive: true });
   }
 
 
@@ -250,144 +422,15 @@
         return String(project.category || "").trim().toLowerCase() === selectedCategory;
       })
       .sort((a, b) => {
-        const dateA = Date.parse(a.project.dateAdded || `${a.project.year || "0000"}-01-01`);
-        const dateB = Date.parse(b.project.dateAdded || `${b.project.year || "0000"}-01-01`);
-        return dateB - dateA;
+        const yearDifference = Number(b.project.year || 0) - Number(a.project.year || 0);
+        if (yearDifference !== 0) return yearDifference;
+
+        const addedDifference =
+          Date.parse(b.project.dateAdded || 0) - Date.parse(a.project.dateAdded || 0);
+        if (addedDifference !== 0) return addedDifference;
+
+        return String(b.project.id || "").localeCompare(String(a.project.id || ""));
       });
-  }
-
-  function renderFileBrowser(filter = activeFilter) {
-    if (!projectGrid) return;
-    if (recoveryObserver) recoveryObserver.disconnect();
-    projectGrid.replaceChildren();
-
-    const folders = [
-      ["all", "ALL PROJECTS", "▦"],
-      ["web", "WEB EXPERIMENTS", "▤"],
-      ["php", "PHP SYSTEMS", "▤"],
-      ["java", "JAVA PROGRAMS", "▤"],
-      ["mobile", "MOBILE", "▤"]
-    ];
-    const catalog = projectsForFilter("all");
-    const files = projectsForFilter(filter);
-
-    const browser = createElement("div", "file-browser");
-    const toolbar = createElement("div", "file-browser-toolbar");
-    const path = createElement("div", "file-browser-path");
-    path.innerHTML = '<span>LOCAL DRIVE</span><b>/</b><strong>PROJECT FILES</strong>';
-    const search = createElement("input", "file-browser-search");
-    search.type = "search";
-    search.placeholder = "Search project files...";
-    search.setAttribute("aria-label", "Search project files");
-    toolbar.append(path, search);
-
-    const body = createElement("div", "file-browser-body");
-    const sidebar = createElement("nav", "file-browser-folders");
-    sidebar.setAttribute("aria-label", "Project folders");
-    sidebar.appendChild(createElement("p", "file-browser-section-label", "FOLDERS"));
-    const count = createElement("span", "file-browser-count", `${files.length} ITEMS`);
-    folders.forEach(([key, label, icon]) => {
-      const total = key === "all" ? catalog.length
-        : catalog.filter(({ project }) => String(project.category || "").toLowerCase() === key).length;
-      const folder = createElement("button", `file-folder${key === filter ? " is-active" : ""}`);
-      folder.type = "button";
-      folder.dataset.folder = key;
-      folder.setAttribute("aria-current", key === filter ? "page" : "false");
-      folder.append(
-        createElement("span", "file-folder-icon", icon),
-        createElement("span", "file-folder-name", label),
-        createElement("span", "file-folder-count", String(total).padStart(2, "0"))
-      );
-      folder.addEventListener("click", () => {
-        activeFilter = key;
-        renderProjects(key);
-      });
-      sidebar.appendChild(folder);
-    });
-
-    const listPanel = createElement("div", "file-browser-list-panel");
-    const listHeader = createElement("div", "file-browser-list-header");
-    listHeader.innerHTML = '<span>NAME</span><span>TYPE</span><span>DATE MODIFIED</span>';
-    const rows = createElement("div", "file-browser-rows");
-    const inspector = createElement("aside", "file-browser-inspector");
-    inspector.setAttribute("aria-label", "Selected project details");
-    listPanel.append(listHeader, rows);
-    body.append(sidebar, listPanel, inspector);
-    browser.append(toolbar, body);
-    projectGrid.appendChild(browser);
-
-    const updateInspector = (project, trigger) => {
-      rows.querySelectorAll(".file-entry").forEach((row) => {
-        const active = row === trigger;
-        row.classList.toggle("is-selected", active);
-        row.setAttribute("aria-pressed", String(active));
-      });
-      inspector.replaceChildren();
-      if (!project) {
-        inspector.append(
-          createElement("div", "file-inspector-icon", "▤"),
-          createElement("span", "file-inspector-kicker", "FILE PREVIEW"),
-          createElement("h3", "", "No file selected"),
-          createElement("p", "file-inspector-empty", "Select a project record to inspect its details.")
-        );
-        return;
-      }
-      inspector.append(
-        createElement("div", "file-inspector-icon", "▤"),
-        createElement("span", "file-inspector-kicker", "PROJECT RECORD"),
-        createElement("h3", "", project.title),
-        createElement("p", "file-inspector-description", project.description || "No description has been added to this record."),
-        createElement("div", "file-inspector-meta", `FILE ID  ${project.id || "UNASSIGNED"}`),
-        createElement("div", "file-inspector-meta", `TYPE  ${project.category || "UNCATEGORIZED"}`),
-        createElement("div", "file-inspector-meta", `STATUS  ${project.status || "RECOVERED"}`)
-      );
-      const open = createElement("button", "file-open-button", "OPEN PROJECT RECORD ↗");
-      open.type = "button";
-      open.addEventListener("click", () => openProjectDetails(project, open));
-      inspector.appendChild(open);
-    };
-
-    const renderRows = (query = "") => {
-      rows.replaceChildren();
-      const normalizedQuery = query.trim().toLowerCase();
-      const visible = files.filter(({ project }) =>
-        `${project.title} ${project.category || ""} ${project.id || ""} ${(project.technologies || []).join(" ")}`
-          .toLowerCase().includes(normalizedQuery)
-      );
-      count.textContent = `${String(visible.length).padStart(2, "0")} ITEMS`;
-      if (!visible.length) {
-        const empty = createElement("div", "file-browser-empty");
-        empty.append(
-          createElement("span", "file-empty-icon", "▱"),
-          createElement("strong", "", normalizedQuery ? "NO MATCHING FILES" : "FOLDER IS EMPTY"),
-          createElement("span", "", normalizedQuery ? "Try another search term." : "No project records are indexed here yet.")
-        );
-        rows.appendChild(empty);
-        updateInspector(null, null);
-        return;
-      }
-      visible.forEach(({ project }) => {
-        const row = createElement("button", "file-entry");
-        row.type = "button";
-        row.setAttribute("aria-pressed", "false");
-        row.append(
-          createElement("span", "file-entry-name", `▤  ${project.title}`),
-          createElement("span", "file-entry-type", (project.category || "FILE").toUpperCase()),
-          createElement("span", "file-entry-date", project.dateAdded || project.year || "—")
-        );
-        row.addEventListener("click", () => updateInspector(project, row));
-        row.addEventListener("dblclick", () => openProjectDetails(project, row));
-        rows.appendChild(row);
-      });
-      const firstRow = rows.querySelector(".file-entry");
-      if (firstRow) updateInspector(visible[0].project, firstRow);
-    };
-
-    const listPanelHeading = createElement("div", "file-browser-list-title");
-    listPanelHeading.append(createElement("strong", "", "PROJECT RECORDS"), count);
-    listPanel.insertBefore(listPanelHeading, listHeader);
-    search.addEventListener("input", () => renderRows(search.value));
-    renderRows();
   }
 
   function renderProjects(filter = activeFilter) {
@@ -397,24 +440,10 @@
       button.classList.toggle("active", selected);
       button.setAttribute("aria-pressed", String(selected));
     });
-    if (projectsSection) projectsSection.dataset.projectView = activeProjectView;
-    if (activeProjectView === "browser") renderFileBrowser(filter);
-    else renderArchiveCarousel(filter);
+    renderArchiveCarousel(filter);
   }
 
-  function setProjectView(view) {
-    activeProjectView = view === "archive" ? "archive" : "browser";
-    const browserSelected = activeProjectView === "browser";
-    projectViewToggle?.classList.toggle("is-browser", browserSelected);
-    projectViewSwitch?.setAttribute("aria-checked", String(browserSelected));
-    projectViewSwitch?.setAttribute(
-      "aria-label",
-      browserSelected ? "Switch to archive carousel" : "Switch to file explorer"
-    );
-    renderProjects(activeFilter);
-  }
-
-  /* Project Details */
+  // Populate the dossier dialog and return focus to the file that opened it.
 
   function openProjectDetails(project, trigger) {
     lastFocusedElement = trigger;
@@ -562,22 +591,10 @@
       appendSection(archiveDetailContent, "My Role", project.role);
     }
 
-    if (project.challenges) {
-      appendSection(archiveDetailContent, "Challenges & Solutions", project.challenges);
-    }
-
-    if (project.outcome) {
-      appendSection(archiveDetailContent, "Outcome", project.outcome);
-    }
-
     const links = createElement("div", "archive-modal-links");
 
     if (project.demo) {
       links.appendChild(createExternalLink("↗ OPEN LIVE DEMO", project.demo));
-    }
-
-    if (project.source) {
-      links.appendChild(createExternalLink("⌘ VIEW SOURCE CODE", project.source));
     }
 
     if (links.children.length) {
@@ -644,7 +661,7 @@
     }
   });
 
-  /* Category Filters */
+  // Filter projects and keep the selected category controls accessible.
 
   if (filterContainer) {
     filterContainer.addEventListener("click", (event) => {
@@ -668,12 +685,7 @@
     });
   }
 
-  projectViewSwitch?.addEventListener("click", () => {
-    setProjectView(activeProjectView === "browser" ? "archive" : "browser");
-  });
-
-  /* Initialization */
-
+  // Start with the archive carousel.
   renderProjects();
 
 })();

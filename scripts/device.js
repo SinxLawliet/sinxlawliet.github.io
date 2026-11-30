@@ -159,8 +159,7 @@
   }
 
 
-  /* Mobile Navigation */
-
+  // Keep the mobile menu state and accessibility labels in sync.
   function closeNavigation() {
     if (!menuToggle || !navLinks) return;
 
@@ -190,6 +189,4 @@
       if (window.innerWidth > 760) closeNavigation();
     });
   }
-
-
 })();
